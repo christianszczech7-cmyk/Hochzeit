@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" width="240" height="160">
+  <title>Gemalte Biene</title>
+  <style>
+    .wing { transform-origin: 82px 40px; animation: flutter .16s ease-in-out infinite alternate; }
+    @keyframes flutter { to { transform: scaleY(.84) rotate(-5deg); } }
+    @media (prefers-reduced-motion: reduce) { .wing { animation: none; } }
+  </style>
+  <defs>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.11" numOctaves="3" seed="7" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2.6" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="body"><ellipse cx="80" cy="50" rx="19" ry="13.500"/></clipPath>
+  </defs>
+  <path d="M4 66C16 74 34 70 34 58C34 49 22 49 23 58C25 70 44 68 56 56" fill="none" stroke="#9A9186" stroke-width="1.100" stroke-linecap="round" stroke-dasharray="1.500 4.500" opacity=".75"/>
+  <g filter="url(#paint)">
+    <g class="wing">
+      <ellipse cx="73" cy="27" rx="8.500" ry="16" transform="rotate(-28 73 27)" fill="#C9DAE8" opacity=".62"/>
+      <ellipse cx="71" cy="24" rx="4.500" ry="10" transform="rotate(-28 71 24)" fill="#E6EFF6" opacity=".7"/>
+      <ellipse cx="73" cy="27" rx="8.500" ry="16" transform="rotate(-28 73 27)" fill="none" stroke="#8795A3" stroke-width=".7" opacity=".8"/>
+      <ellipse cx="89" cy="28" rx="6.500" ry="13" transform="rotate(14 89 28)" fill="#D3E0EC" opacity=".55"/>
+      <ellipse cx="89" cy="28" rx="6.500" ry="13" transform="rotate(14 89 28)" fill="none" stroke="#8795A3" stroke-width=".6" opacity=".7"/>
+    </g>
+    <path d="M62 52L54 56" stroke="#5F5046" stroke-width="1.800" stroke-linecap="round"/>
+    <ellipse cx="80" cy="50" rx="19" ry="13.500" fill="#E2BC6A" opacity=".95"/>
+    <g clip-path="url(#body)">
+      <ellipse cx="78" cy="45" rx="14" ry="7" fill="#F2DA9C" opacity=".75"/>
+      <ellipse cx="84" cy="60" rx="16" ry="7" fill="#C99A4C" opacity=".5"/>
+      <path d="M71 34C66 42 66 58 71 66" fill="none" stroke="#5F5046" stroke-width="5.500" opacity=".78"/>
+      <path d="M83 34C79 43 79 58 83 66" fill="none" stroke="#5F5046" stroke-width="5" opacity=".74"/>
+    </g>
+    <ellipse cx="80" cy="50" rx="19" ry="13.500" fill="none" stroke="#7A6450" stroke-width=".7" opacity=".6"/>
+    <circle cx="100" cy="47" r="8.500" fill="#5F5046" opacity=".9"/>
+    <circle cx="103" cy="44.500" r="1.600" fill="#FFFDF8"/>
+    <path d="M73 62.500L71 68M83 63.500L83 69M92 61L95 66" stroke="#5F5046" stroke-width="1.100" stroke-linecap="round" fill="none"/>
+    <path d="M101 39C101 32 105 28 109 28M105 41C108 36 112 34 115 35.500" stroke="#5F5046" stroke-width="1" stroke-linecap="round" fill="none"/>
+    <circle cx="109.500" cy="28" r="1.500" fill="#5F5046"/>
+    <circle cx="115.500" cy="35.800" r="1.500" fill="#5F5046"/>
+  </g>
+</svg>

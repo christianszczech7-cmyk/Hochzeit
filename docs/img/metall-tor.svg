@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250">
+  <title>Gezeichnetes Metall-Tor mit Blick auf Schloss Bothmer, daneben ein Wegweiser zum Parkplatz</title>
+  <path d="M0 196 C40 190 80 192 118 200 L96 226 C60 220 30 224 0 222 Z" fill="#C9DAF2"/>
+  <path d="M480 196 C440 190 400 192 362 200 L384 226 C420 220 450 224 480 222 Z" fill="#C9DAF2"/>
+  <ellipse cx="240" cy="174" rx="132" ry="13" fill="#D5E3C6"/>
+  <path d="M128 250 L218 166 L262 166 L352 250 Z" fill="#F5E6CF"/>
+  <rect x="96" y="128" width="40" height="36" fill="#EDB9AE"/>
+  <path d="M93 128 L106 108 L126 108 L139 128 Z" fill="#A8BAD6"/>
+  <rect x="103" y="137" width="4" height="8" fill="#FBF8F2"/>
+  <rect x="114" y="137" width="4" height="8" fill="#FBF8F2"/>
+  <rect x="125" y="137" width="4" height="8" fill="#FBF8F2"/>
+  <rect x="344" y="128" width="40" height="36" fill="#EDB9AE"/>
+  <path d="M341 128 L354 108 L374 108 L387 128 Z" fill="#A8BAD6"/>
+  <rect x="351" y="137" width="4" height="8" fill="#FBF8F2"/>
+  <rect x="362" y="137" width="4" height="8" fill="#FBF8F2"/>
+  <rect x="373" y="137" width="4" height="8" fill="#FBF8F2"/>
+  <rect x="168" y="112" width="144" height="52" fill="#EDB9AE"/>
+  <path d="M162 112 L182 84 L298 84 L318 112 Z" fill="#A8BAD6"/>
+  <path d="M214 112 L240 90 L266 112 Z" fill="#F2D1C3"/>
+  <rect x="176" y="120" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="191" y="120" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="206" y="120" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="221" y="120" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="236" y="120" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="251" y="120" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="266" y="120" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="281" y="120" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="296" y="120" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="176" y="138" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="191" y="138" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="206" y="138" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="221" y="138" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="251" y="138" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="266" y="138" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="281" y="138" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="296" y="138" width="7" height="11" fill="#FBF8F2"/>
+  <rect x="235" y="142" width="10" height="22" fill="#8C6F62"/>
+  <g stroke="#5E5A55" stroke-linecap="round" fill="none">
+    <path d="M56 76 L182 100 M56 214 L182 195 M56 192 L182 177" stroke-width="3.5"/>
+    <path d="M60 62 L60 226" stroke-width="2.6"/>
+    <path d="M60 57 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M72.2 64.6 L72.2 223.8" stroke-width="2.6"/>
+    <path d="M72.2 59.6 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M84.4 67.2 L84.4 221.6" stroke-width="2.6"/>
+    <path d="M84.4 62.2 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M96.6 69.8 L96.6 219.4" stroke-width="2.6"/>
+    <path d="M96.6 64.8 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M108.8 72.4 L108.8 217.2" stroke-width="2.6"/>
+    <path d="M108.8 67.4 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M121 75 L121 215" stroke-width="2.6"/>
+    <path d="M121 70 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M133.2 77.6 L133.2 212.8" stroke-width="2.6"/>
+    <path d="M133.2 72.6 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M145.4 80.2 L145.4 210.6" stroke-width="2.6"/>
+    <path d="M145.4 75.2 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M157.6 82.8 L157.6 208.4" stroke-width="2.6"/>
+    <path d="M157.6 77.8 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M169.8 85.4 L169.8 206.2" stroke-width="2.6"/>
+    <path d="M169.8 80.4 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M182 88 L182 204" stroke-width="2.6"/>
+    <path d="M182 83 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M424 76 L298 100 M424 214 L298 195 M424 192 L298 177" stroke-width="3.5"/>
+    <path d="M420 62 L420 226" stroke-width="2.6"/>
+    <path d="M420 57 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M407.8 64.6 L407.8 223.8" stroke-width="2.6"/>
+    <path d="M407.8 59.6 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M395.6 67.2 L395.6 221.6" stroke-width="2.6"/>
+    <path d="M395.6 62.2 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M383.4 69.8 L383.4 219.4" stroke-width="2.6"/>
+    <path d="M383.4 64.8 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M371.2 72.4 L371.2 217.2" stroke-width="2.6"/>
+    <path d="M371.2 67.4 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M359 75 L359 215" stroke-width="2.6"/>
+    <path d="M359 70 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M346.8 77.6 L346.8 212.8" stroke-width="2.6"/>
+    <path d="M346.8 72.6 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M334.6 80.2 L334.6 210.6" stroke-width="2.6"/>
+    <path d="M334.6 75.2 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M322.4 82.8 L322.4 208.4" stroke-width="2.6"/>
+    <path d="M322.4 77.8 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M310.2 85.4 L310.2 206.2" stroke-width="2.6"/>
+    <path d="M310.2 80.4 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+    <path d="M298 88 L298 204" stroke-width="2.6"/>
+    <path d="M298 83 l-2.6 5 h5.2 Z" fill="#5E5A55" stroke="none"/>
+  </g>
+  <rect x="40" y="48" width="12" height="186" rx="2" fill="#5E5A55"/>
+  <circle cx="46" cy="44" r="7" fill="#5E5A55"/>
+  <rect x="428" y="48" width="12" height="186" rx="2" fill="#5E5A55"/>
+  <circle cx="434" cy="44" r="7" fill="#5E5A55"/>
+  <rect x="492" y="150" width="6" height="84" fill="#5E5A55"/>
+  <rect x="468" y="100" width="54" height="54" rx="7" fill="#4F6D83" stroke="#FFFFFF" stroke-width="3"/>
+  <text x="495" y="140" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="bold" fill="#FFFFFF">P</text>
+  <path d="M476 166 H500 V158 L520 172 L500 186 V178 H476 Z" fill="#4F6D83" stroke="#FFFFFF" stroke-width="2"/>
+</svg>

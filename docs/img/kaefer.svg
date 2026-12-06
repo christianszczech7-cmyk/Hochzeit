@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96">
+  <title>Gemalter Marienkäfer</title>
+  <defs>
+    <filter id="paint" x="-15%" y="-15%" width="130%" height="130%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="3" seed="3" result="n"/>
+      <feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <clipPath id="shell"><ellipse cx="24" cy="27" rx="14.500" ry="15.500"/></clipPath>
+  </defs>
+  <g filter="url(#paint)">
+    <path d="M12 20L6 17M10.500 28L4 29M13 35L8 40M36 20L42 17M37.500 28L44 29M35 35L40 40" stroke="#54463F" stroke-width="1.300" stroke-linecap="round" fill="none"/>
+    <ellipse cx="24" cy="13" rx="8" ry="6.500" fill="#54463F" opacity=".92"/>
+    <path d="M20 8C18 4 15 3 12.500 4.500M28 8C30 4 33 3 35.500 4.500" stroke="#54463F" stroke-width="1" stroke-linecap="round" fill="none"/>
+    <ellipse cx="24" cy="27" rx="14.500" ry="15.500" fill="#C8776C" opacity=".93"/>
+    <g clip-path="url(#shell)">
+      <ellipse cx="18" cy="21" rx="8" ry="9" fill="#E0A196" opacity=".7"/>
+      <ellipse cx="31" cy="38" rx="12" ry="9" fill="#A85850" opacity=".45"/>
+      <path d="M24 11C23 22 25 32 24 43" stroke="#54463F" stroke-width="1.200" fill="none" opacity=".85"/>
+      <circle cx="17" cy="22" r="3" fill="#54463F" opacity=".82"/>
+      <circle cx="31.500" cy="23" r="2.600" fill="#54463F" opacity=".82"/>
+      <circle cx="17.500" cy="34" r="2.500" fill="#54463F" opacity=".82"/>
+      <circle cx="30.500" cy="35" r="3" fill="#54463F" opacity=".82"/>
+    </g>
+    <ellipse cx="24" cy="27" rx="14.500" ry="15.500" fill="none" stroke="#7E4A42" stroke-width=".7" opacity=".65"/>
+    <circle cx="20.500" cy="11.500" r="1.200" fill="#FFFDF8"/>
+    <circle cx="27.500" cy="11.500" r="1.200" fill="#FFFDF8"/>
+  </g>
+</svg>

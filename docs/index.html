@@ -15,10 +15,8 @@
 
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Figtree:wght@400;500;600&family=Petit+Formal+Script&display=swap" rel="stylesheet">
-
+  <link rel="preload" href="fonts/petit-formal-script-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/baskervville-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -479,7 +477,20 @@
               </label>
             </fieldset>
 
+            <fieldset class="step">
+              <legend><span class="step__no" aria-hidden="true"></span><span>Einladungswort</span></legend>
+              <p class="step__text">Das Wort steht auf eurer Einladungskarte.</p>
+              <label class="field">
+                <span class="visually-hidden">Einladungswort</span>
+                <input type="text" name="wort" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+              </label>
+              <label class="visually-hidden" aria-hidden="true">Bitte leer lassen
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+              </label>
+            </fieldset>
+
             <button type="submit" class="btn btn--wide"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Antwort senden</button>
+            <p class="rsvp__error" id="rsvp-error" role="alert" hidden></p>
 
             <div class="thanks" id="rsvp-thanks" hidden>
               <span class="thanks__flora" aria-hidden="true">
@@ -490,7 +501,7 @@
                 <img class="thanks__blossom thanks__blossom--3" src="img/bluete-flieder.png" alt="" width="61" height="70">
               </span>
               <p class="thanks__title" id="rsvp-thanks-title"></p>
-              <p class="thanks__note">Vorschau: Eure Antwort wird noch nicht gespeichert. Das richten wir mit dem Hosting ein.</p>
+              <p class="thanks__note">Eure Antwort ist bei uns angekommen. Wollt ihr etwas ändern, schickt sie einfach noch einmal ab, mit demselben Namen bei „Deine Angaben“. Die neue Antwort ersetzt dann die alte.</p>
             </div>
             <p class="visually-hidden" id="rsvp-status" role="status" aria-live="polite"></p>
           </form>

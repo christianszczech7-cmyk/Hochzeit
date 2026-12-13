@@ -2,6 +2,38 @@
    Jeder Abschnitt hat genau eine Farbe, die sich nirgends wiederholt.
    Genau drei Schriften: Schreibschrift (Namen, Überschriften), Baskerville (Titel,
    Uhrzeiten, Brieftext), serifenlos (alle Informationstexte). */
+
+/* Schriften liegen auf der Seite selbst (Ordner fonts/), es wird nichts von Google geladen.
+   Lizenz aller drei: SIL Open Font License 1.1. */
+@font-face {
+  font-family: 'Baskervville';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/baskervville-normal-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Baskervville';
+  font-style: italic;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('../fonts/baskervville-italic-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('../fonts/figtree-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Petit Formal Script';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/petit-formal-script-latin.woff2') format('woff2');
+}
+
 :root {
   color-scheme: light;
 
@@ -1211,6 +1243,15 @@ strong {
   font-family: var(--font-script);
   font-size: var(--size-title);
   line-height: 1.5;
+}
+
+.rsvp__error {
+  margin: 0.9rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--tint) 55%, var(--paper-soft));
+  color: var(--tint-deep);
+  font-size: var(--size-small);
 }
 
 .thanks__note {

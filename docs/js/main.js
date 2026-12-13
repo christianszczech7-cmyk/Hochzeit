@@ -213,18 +213,74 @@
     setTimeout(() => layer.remove(), 6000);
   };
 
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const declined = form.elements.zusage.value === 'nein';
+  /* Die Antworten landen in einer Google-Tabelle (Apps Script) */
+  const RSVP_URL = 'https://script.google.com/macros/s/AKfycbwYoO3GUG93FGp4bf6FWQz4tKGM7swlHEKelPCYPP6YtGwnN3SkDKyplFPu9aaY9IVfIQ/exec';
+  const errorBox = document.getElementById('rsvp-error');
+  const submitButton = form.querySelector('button[type="submit"]');
+  const ERRORS = {
+    wort: 'Das Einladungswort stimmt leider nicht. Bitte schaut noch einmal auf eure Karte.',
+    ungueltig: 'Da fehlt noch etwas. Bitte prüft eure Angaben und versucht es noch einmal.',
+    technisch: 'Das hat gerade nicht geklappt. Bitte versucht es gleich noch einmal oder meldet euch bei uns.'
+  };
+
+  const showError = (text) => {
+    errorBox.textContent = text;
+    errorBox.hidden = false;
+    status.textContent = text;
+  };
+
+  const collect = () => ({
+    wort: form.elements.wort.value,
+    website: form.elements.website.value,
+    zusage: form.elements.zusage.value,
+    fahrdienst: form.elements.fahrdienst.value,
+    personen: [...persons.querySelectorAll('[data-person]')].map((row) => ({
+      name: row.querySelector('[name="person_name[]"]').value,
+      diaet: row.querySelector('[name="person_diet[]"]').value
+    })),
+    sonstiges: form.elements.sonstiges.value,
+    kontakt: form.elements.kontakt.value,
+    nachricht: form.elements.nachricht.value
+  });
+
+  /* Antwort lesen, wenn der Browser es erlaubt; sonst einmal blind senden (Doppelte ersetzen sich) */
+  const send = async (payload) => {
+    const body = JSON.stringify(payload);
+    try {
+      const response = await fetch(RSVP_URL, { method: 'POST', body });
+      return await response.json();
+    } catch (problem) {
+      await fetch(RSVP_URL, { method: 'POST', body, mode: 'no-cors' });
+      return { ok: true };
+    }
+  };
+
+  const showThanks = (declined) => {
     thanksTitle.textContent = declined ? 'Schade, danke für eure Nachricht' : 'Wie schön, wir freuen uns!';
     thanks.hidden = false;
     /* Animation bei jedem Absenden neu starten */
     thanks.classList.remove('is-blooming');
     void thanks.offsetWidth;
     thanks.classList.add('is-blooming');
-    status.textContent = thanksTitle.textContent + ' – Vorschau: Eure Antwort wird noch nicht gespeichert.';
+    status.textContent = thanksTitle.textContent + ' Eure Antwort ist bei uns angekommen.';
     if (!declined) scatterPetals(28);
     thanks.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    errorBox.hidden = true;
+    const declined = form.elements.zusage.value === 'nein';
+    submitButton.disabled = true;
+    try {
+      const result = await send(collect());
+      if (result && result.ok) showThanks(declined);
+      else showError(ERRORS[result && result.fehler] || ERRORS.technisch);
+    } catch (problem) {
+      showError(ERRORS.technisch);
+    } finally {
+      submitButton.disabled = false;
+    }
   });
 
   renumber();

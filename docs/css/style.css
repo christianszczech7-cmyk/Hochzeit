@@ -177,7 +177,8 @@ strong {
 
 .nav__list li {
   display: flex;
-  flex: 1 0 auto;
+  flex: 1 0 0; /* alle gleich breit, damit die Kreise gleiche Abstände haben */
+  min-width: 2.85rem;
   justify-content: center;
 }
 
@@ -186,6 +187,8 @@ strong {
   flex-direction: column;
   align-items: center;
   gap: 0.2rem;
+  width: 100%;
+  min-width: 0;
   padding: 0 1px;
   font-size: clamp(0.58rem, 2.5vw, 0.78rem);
   font-weight: 500;
@@ -198,6 +201,29 @@ strong {
   line-height: 1.2;
 }
 
+.nav a > span {
+  text-align: center;
+}
+
+/* Am Handy zwei Reihen zu je vier: ganze Wörter und gleiche Abstände */
+@media (max-width: 599px) {
+  .nav__list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 0.35rem;
+    padding-block: 0.4rem 0.3rem;
+  }
+
+  .nav a {
+    gap: 0.1rem;
+    font-size: 0.7rem;
+  }
+
+  .nav .nav__icon {
+    width: 1.85rem;
+    height: 1.85rem;
+  }
+}
 .nav__icon {
   display: grid;
   place-items: center;

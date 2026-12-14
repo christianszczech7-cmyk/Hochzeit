@@ -1199,6 +1199,12 @@ strong {
   display: none;
 }
 
+/* Fällt das erste Element unter einer Überschrift weg, muss das nächste den Umbruch übernehmen */
+.rsvp.is-declined .persons,
+.rsvp.is-declined .field--extra + .field {
+  clear: left;
+}
+
 /* Dankeschön: Zweige wachsen von den Seiten herein, echte Blüten rieseln einmal */
 .thanks {
   position: relative;

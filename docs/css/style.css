@@ -1494,8 +1494,8 @@ strong {
   position: absolute;
   right: 11%;
   bottom: 0.4rem;
-  width: clamp(1.5rem, 6vw, 2.1rem);
-  rotate: -28deg;
+  width: clamp(1.85rem, 7vw, 2.5rem);
+  rotate: 26deg; /* Kopf zeigt in Krabbelrichtung, schräg nach oben */
   pointer-events: none;
 }
 
@@ -1618,7 +1618,7 @@ strong {
 @keyframes crawl {
   from {
     opacity: 0;
-    transform: translate(1.4rem, 1.6rem) rotate(-24deg);
+    transform: translate(1.4rem, 1.6rem) rotate(-8deg);
   }
   25% {
     opacity: 1;
@@ -1756,4 +1756,63 @@ html:not(.is-unlocked) [data-unlocked],
 
 .upload__status:empty {
   display: none;
+}
+
+
+/* ---------- Kleine Tiere ---------- */
+.tier {
+  display: block;
+  margin: 0 auto;
+  max-width: 36rem;
+  pointer-events: none;
+}
+
+.tier img { display: block; height: auto; }
+
+.tier--libelle img { width: clamp(5rem, 22vw, 7rem); margin-left: auto; rotate: 18deg; }
+.tier--raupe img { width: clamp(6.5rem, 30vw, 8.5rem); }
+.tier--maus img { width: clamp(4.5rem, 20vw, 6.5rem); margin: 0 auto 0.5rem 0; }
+.tier--schmetterling img { width: clamp(3.8rem, 17vw, 5.5rem); margin-left: auto; rotate: 14deg; }
+
+.squirrel {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Positionen passen zum gemalten Ast und Stamm in hero-aquarell.jpg */
+.squirrel { filter: saturate(0.85) brightness(0.92); }
+.squirrel--sit { width: 5.7%; left: 68%; top: 6.6%; }
+.squirrel--climb { width: 4.2%; left: 79.8%; top: 38%; rotate: -13deg; }
+
+.squirrel img { display: block; width: 100%; height: auto; }
+.squirrel__body { position: absolute; top: 0; left: 0; }
+.squirrel--sit .squirrel__tail { transform-origin: 61% 93%; }
+.squirrel--climb .squirrel__tail { transform-origin: 42% 68%; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tier--libelle img { animation: hover-tier 6s ease-in-out infinite; }
+  .squirrel__tail { animation: tail-flick 5.5s ease-in-out 2s infinite; }
+  /* versetzt, damit die beiden nicht im Takt wippen */
+  .squirrel--climb .squirrel__tail { animation: tail-sway 7s ease-in-out 3.5s infinite; }
+  .tier--schmetterling img { animation: hover-tier 7.5s ease-in-out infinite reverse; }
+}
+
+/* Schwanz: ruht, dann zweimal kurz wippen */
+@keyframes tail-flick {
+  0%, 58%, 90%, 100% { rotate: 0deg; }
+  64% { rotate: 9deg; }
+  70% { rotate: -2deg; }
+  77% { rotate: 7deg; }
+}
+
+@keyframes tail-sway {
+  0%, 55%, 95%, 100% { rotate: 0deg; }
+  65% { rotate: 6deg; }
+  76% { rotate: -3deg; }
+  86% { rotate: 3deg; }
+}
+
+@keyframes hover-tier {
+  50% { translate: -0.5rem -0.6rem; }
 }

@@ -77,14 +77,6 @@
     <header class="hero" id="start">
       <div class="hero__art">
         <img class="hero__castle" src="img/hero-aquarell.jpg" alt="Aquarell von Schloss Bothmer unter einem alten Baum" width="1536" height="968" fetchpriority="high">
-        <span class="squirrel squirrel--sit" aria-hidden="true">
-          <img class="squirrel__tail" src="img/tier-eichhorn-schwanz.png" alt="" width="164" height="190">
-          <img class="squirrel__body" src="img/tier-eichhorn-koerper.png" alt="" width="164" height="190">
-        </span>
-        <span class="squirrel squirrel--climb" aria-hidden="true">
-          <img class="squirrel__tail" src="img/tier-klettert-schwanz.png" alt="" width="101" height="190">
-          <img class="squirrel__body" src="img/tier-klettert-koerper.png" alt="" width="101" height="190">
-        </span>
         <img class="sprig sprig--left" src="img/blumen-links.png" alt="" width="460" height="430">
         <img class="sprig sprig--right" src="img/blumen-rechts.png" alt="" width="475" height="225">
       </div>
@@ -242,6 +234,8 @@
           </button>
         </h2>
         <div class="panel__body" id="location-inhalt"><div class="panel__inner"><div class="panel__content">
+
+          <span class="tier tier--sit" aria-hidden="true"><span class="squirrel squirrel--sit"><img class="squirrel__tail" src="img/tier-eichhorn-schwanz.png" alt="" width="298" height="320" loading="lazy"><img class="squirrel__body" src="img/tier-eichhorn-koerper.png" alt="" width="298" height="320" loading="lazy"></span></span>
 
           <p class="intro">Der große Park hinter dem Schloss steht euch allen offen. Hier seht ihr auf einen Blick, wo was ist.</p>
 
@@ -425,7 +419,10 @@
           <div data-lock="Zum Anmelden gebt bitte zuerst euer Einladungswort ein."></div>
 
           <form class="rsvp" id="rsvp-form" data-unlocked>
-            <p class="intro">Pro Einladung genügt eine Anmeldung.</p>
+            <div class="hint">
+              <h3>Eine Person meldet alle an</h3>
+              <p>Pro Einladung genügt <strong>eine Anmeldung</strong>. Ob Familie oder Haushalt: Eine Person trägt alle ein, die mitkommen.</p>
+            </div>
 
             <fieldset class="step">
               <legend><span class="step__no" aria-hidden="true"></span><span>Seid ihr dabei?</span></legend>
@@ -464,7 +461,7 @@
               <button type="button" class="btn btn--add btn--wide" id="add-person"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>Weitere Person hinzufügen</button>
               <div class="food rsvp__food">
                 <svg class="icon" aria-hidden="true"><use href="#i-leaf"/></svg>
-                <p><strong>Zum Essen:</strong> Unser Essen ist weitestgehend vegan, mindestens aber vegetarisch. Zu jedem alkoholischen Getränk gibt es auch eine alkoholfreie Variante. Fragen zu Allergien beantwortet unser Catering.</p>
+                <p><strong>Zum Essen:</strong> Frisch, vielfältig und voller Überraschungen: vegan und vegetarisch, gezaubert von unserem Catering-Team. Lasst euch überraschen! Zu jedem alkoholischen Getränk gibt es auch eine alkoholfreie Variante. Fragen zu Allergien beantwortet unser Catering.</p>
               </div>
             </fieldset>
 
@@ -504,6 +501,10 @@
             </label>
 
 <button type="submit" class="btn btn--wide"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Antwort senden</button>
+            <div class="progress" id="rsvp-progress" hidden>
+              <span class="progress__spinner" aria-hidden="true"></span>
+              <p><strong>Eure Antwort wird gesendet.</strong> Bitte wartet einen Moment und schickt sie nicht noch einmal ab.</p>
+            </div>
             <p class="rsvp__error" id="rsvp-error" role="alert" hidden></p>
 
             <div class="thanks" id="rsvp-thanks" hidden>
@@ -569,6 +570,8 @@
         </h2>
         <div class="panel__body" id="faq-inhalt"><div class="panel__inner"><div class="panel__content">
 
+          <span class="tier tier--climb" aria-hidden="true"><span class="squirrel squirrel--climb"><img class="squirrel__tail" src="img/tier-klettert-schwanz.png" alt="" width="209" height="340" loading="lazy"><img class="squirrel__body" src="img/tier-klettert-koerper.png" alt="" width="209" height="340" loading="lazy"></span></span>
+
           <div class="subs">
             <details class="sub"><summary><span>Wann soll ich da sein?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
               <p><strong>Mit Einladung zur Trauung:</strong> Kommt bitte ab 13:30&nbsp;Uhr. Spätestens um 13:45&nbsp;Uhr sind alle im Gartensaal.</p>
@@ -597,7 +600,7 @@
               <p>Ja, sehr gern! Es gibt eine kleine Spielecke, und auf dem Gelände findet ihr einen Spielplatz und eine große Parkfläche, zum Beispiel für einen Spaziergang mit dem Kinderwagen. Bitte tragt Kinder bei der <a href="#anmeldung">Anmeldung</a> als weitere Person ein.</p>
             </div></details>
             <details class="sub"><summary><span>Was gibt es zu essen und zu trinken?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
-              <p>Unser Essen ist weitestgehend vegan, mindestens aber vegetarisch. Zu jedem alkoholischen Getränk gibt es auch eine alkoholfreie Variante.</p>
+              <p>Frisch, vielfältig und voller Überraschungen: Unser Catering-Team zaubert vegane und vegetarische Gerichte. Lasst euch überraschen! Zu jedem alkoholischen Getränk gibt es auch eine alkoholfreie Variante.</p>
               <p>Bei Fragen zu Zutaten und Allergien hilft euch unser Catering vor Ort gern weiter. Das weiß es ganz genau, denn alles wird mit Liebe gezaubert.</p>
               <p>Allergien und besondere Wünsche tragt ihr bitte bei der <a href="#anmeldung">Anmeldung</a> bei der jeweiligen Person ein. Wir bemühen uns um eine Lösung für alle.</p>
             </div></details>
@@ -612,7 +615,25 @@
             </div></details>
             <details class="sub"><summary><span>Welches Geschenk wünscht ihr euch zur Hochzeit?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
               <p>Dass ihr bei uns zu Gast seid, bedeutet uns sehr viel. Ein Geschenk ist kein Muss.</p>
-              <p>Wenn ihr uns trotzdem etwas schenken möchtet, sagen wir es ganz ehrlich: Am meisten freuen wir uns über Geld. Mixer, Deko und Co. dürfen gern im Laden bleiben.</p>
+              <p>Wenn ihr nicht wisst, was ihr uns schenken möchtet, freuen wir uns sehr über Geld. Und natürlich freuen wir uns genauso über eure persönlichen Überraschungen.</p>
+            </div></details>
+            <details class="sub"><summary><span>Muss sich jede Person einzeln anmelden?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
+              <p>Nein. Pro Einladung genügt eine <a href="#anmeldung">Anmeldung</a>: Eine Person aus eurer Familie oder eurem Haushalt trägt alle ein, die mitkommen.</p>
+            </div></details>
+            <details class="sub"><summary><span>Ich habe schon geantwortet und möchte etwas ändern. Was muss ich tun?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
+              <p>Schickt die <a href="#anmeldung">Anmeldung</a> einfach noch einmal ab, mit demselben Namen bei „Deine Angaben“. Tragt dabei wieder alles vollständig ein, denn die neue Antwort ersetzt die alte.</p>
+            </div></details>
+            <details class="sub"><summary><span>Wie lange wird gefeiert?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
+              <p>Das können wir jetzt noch nicht sagen. Wir haben keine Sperrstunde und sind schon voller Vorfreude, mit euch die Nacht zu feiern.</p>
+            </div></details>
+            <details class="sub"><summary><span>Wann fährt der Fahrdienst?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
+              <p>Er ist den ganzen Abend ansprechbar und fährt nach Bedarf. Alle, die nach Hause möchten, bringt er auch nach Hause, in Klütz und Umgebung bis nach Wismar.</p>
+            </div></details>
+            <details class="sub"><summary><span>Darf ich meinen Hund mitbringen?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
+              <p>Nein, Hunde sind leider nicht gestattet. Die ganze Aufregung wäre auch für die Tiere nicht gut.</p>
+            </div></details>
+            <details class="sub"><summary><span>Ich möchte etwas beitragen. Bei wem melde ich mich?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
+              <p>Bei <a href="#trauzeugen">unserer Trauzeugin &amp; unserem Trauzeugen</a>. Sie sind unsere Vertrauenspersonen: Wenn ihr etwas in den Abend einbringen oder eine Aktion planen möchtet, stimmen sie das mit euch ab. Sie sagen euch auch ehrlich, was machbar und passend ist und wann es am besten passt.</p>
             </div></details>
             <details class="sub"><summary><span>Wen kann ich bei Fragen ansprechen?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
               <p>Uns erreicht ihr gern direkt:</p>

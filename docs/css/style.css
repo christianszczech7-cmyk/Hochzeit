@@ -1801,20 +1801,17 @@ html:not(.is-unlocked) [data-unlocked],
 .tier--schmetterling img { width: clamp(3.8rem, 17vw, 5.5rem); margin-left: auto; rotate: 14deg; }
 
 .squirrel {
-  position: absolute;
-  height: auto;
-  pointer-events: none;
+  position: relative;
+  display: block;
+  margin-left: auto;
 }
-
-/* Positionen passen zum gemalten Ast und Stamm in hero-aquarell.jpg */
-.squirrel { filter: saturate(0.85) brightness(0.92); }
-.squirrel--sit { width: 5.7%; left: 68%; top: 6.6%; }
-.squirrel--climb { width: 4.2%; left: 79.8%; top: 38%; rotate: -13deg; }
 
 .squirrel img { display: block; width: 100%; height: auto; }
 .squirrel__body { position: absolute; top: 0; left: 0; }
-.squirrel--sit .squirrel__tail { transform-origin: 61% 93%; }
-.squirrel--climb .squirrel__tail { transform-origin: 42% 68%; }
+.squirrel--sit { width: clamp(6.5rem, 30vw, 9rem); }
+.squirrel--climb { width: clamp(4.2rem, 19vw, 5.8rem); }
+.squirrel--sit .squirrel__tail { transform-origin: 73% 72%; }
+.squirrel--climb .squirrel__tail { transform-origin: 38% 67%; }
 
 @media (prefers-reduced-motion: no-preference) {
   .tier--libelle img { animation: hover-tier 6s ease-in-out infinite; }
@@ -1841,4 +1838,70 @@ html:not(.is-unlocked) [data-unlocked],
 
 @keyframes hover-tier {
   50% { translate: -0.5rem -0.6rem; }
+}
+
+
+/* ---------- Warten und Fertig ---------- */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 0.9rem;
+  padding: 1rem;
+  background: var(--tint);
+  border: 2px solid var(--tint-deep);
+  border-radius: var(--radius);
+}
+
+.progress[hidden] { display: none; }
+.progress p { margin: 0; line-height: 1.5; }
+
+.progress__spinner,
+.upload__status.is-busy::before,
+.btn.is-busy::before {
+  content: '';
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  border: 3px solid color-mix(in srgb, var(--tint-deep) 25%, transparent);
+  border-top-color: var(--tint-deep);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+.btn.is-busy::before { width: 1.1rem; height: 1.1rem; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.upload__status.is-busy,
+.upload__status.is-done,
+.upload__status.is-problem {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.85rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid var(--tint-deep);
+  border-radius: var(--radius);
+  font-size: var(--size-text);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.upload__status.is-busy { background: var(--tint); }
+.upload__status.is-done { background: #E4EEDD; border-color: #5C7052; color: #3F5236; }
+.upload__status.is-problem { background: var(--paper-soft); border-style: dashed; }
+
+.upload__status.is-done::before {
+  content: '✓';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #fff;
+  background: #5C7052;
+  border-radius: 50%;
 }

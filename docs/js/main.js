@@ -272,14 +272,21 @@
     errorBox.hidden = true;
     const declined = form.elements.zusage.value === 'nein';
     submitButton.disabled = true;
+    thanks.hidden = true;
+    const progress = document.getElementById('rsvp-progress');
+    progress.hidden = false;
+    status.textContent = 'Eure Antwort wird gesendet. Bitte wartet einen Moment.';
+    progress.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
     try {
       const result = await send(collect());
+      progress.hidden = true;
       if (result && result.ok) showThanks(declined);
       else if (result && result.fehler === 'wort') lock(ERRORS.wort);
       else showError(ERRORS[result && result.fehler] || ERRORS.technisch);
     } catch (problem) {
       showError(ERRORS.technisch);
     } finally {
+      progress.hidden = true;
       submitButton.disabled = false;
     }
   });
@@ -380,6 +387,7 @@
     error.hidden = true;
     button.disabled = true;
     button.textContent = 'Einen Moment …';
+    button.classList.add('is-busy');
     let ok = false;
     try {
       const result = await ask({ aktion: 'freischalten', wort: word });
@@ -399,6 +407,7 @@
     }
     button.disabled = false;
     button.textContent = 'Freischalten';
+    button.classList.remove('is-busy');
     return ok;
   }
 
@@ -443,10 +452,11 @@
     const failed = [];
     let done = 0;
     uploadButton.disabled = true;
+    uploadStatus.className = 'upload__status is-busy';
 
     for (let i = 0; i < files.length; i += 1) {
       const file = files[i];
-      uploadStatus.textContent = 'Lade ' + (i + 1) + ' von ' + files.length + ' hoch. Lasst die Seite bitte geöffnet.';
+      uploadStatus.textContent = 'Bitte warten: Datei ' + (i + 1) + ' von ' + files.length + ' wird hochgeladen. Lasst die Seite geöffnet.';
       if (file.size > maxMB * 1024 * 1024) {
         tooBig.push(file.name);
         continue;
@@ -471,6 +481,7 @@
     if (tooBig.length) parts.push('Zu groß: ' + tooBig.join(', ') + '.');
     if (failed.length) parts.push('Nicht geklappt: ' + failed.join(', ') + '. Bitte versucht es noch einmal.');
     uploadStatus.textContent = parts.join(' ');
+    uploadStatus.className = 'upload__status ' + (tooBig.length || failed.length || !done ? 'is-problem' : 'is-done');
     uploadButton.disabled = false;
     fileInput.value = '';
   });

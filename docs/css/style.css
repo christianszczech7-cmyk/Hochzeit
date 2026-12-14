@@ -1161,7 +1161,9 @@ strong {
 }
 
 .rsvp input[type="text"],
-.rsvp textarea {
+.rsvp textarea,
+.lock input[type="text"],
+.upload input[type="text"] {
   width: 100%;
   padding: 0.7rem 0.85rem;
   font: 400 1rem / 1.5 var(--font-sans);
@@ -1704,4 +1706,54 @@ strong {
   .js .thanks.is-blooming .thanks__blossom {
     animation: none !important;
   }
+}
+
+
+/* ---------- Freischalten und Hochladen ---------- */
+html:not(.is-unlocked) [data-unlocked],
+.is-unlocked [data-lock],
+.btn[hidden] {
+  display: none;
+}
+
+.lock {
+  max-width: 26rem;
+  margin: 1rem auto;
+  padding: 1.1rem 1rem 1.2rem;
+  background: var(--paper-soft);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  text-align: left;
+}
+
+.lock__text {
+  margin: 0;
+}
+
+.lock .btn {
+  margin-top: 0.85rem;
+}
+
+.upload {
+  align-self: stretch;
+  text-align: left;
+}
+
+.upload .btn {
+  margin-top: 0.85rem;
+}
+
+.upload__note {
+  margin: 0;
+  font-size: var(--size-small);
+}
+
+.upload__status {
+  margin: 0.7rem 0 0;
+  font-size: var(--size-small);
+  font-weight: 500;
+}
+
+.upload__status:empty {
+  display: none;
 }

@@ -230,7 +230,7 @@
   };
 
   const collect = () => ({
-    wort: form.elements.wort.value,
+    wort: secret,
     website: form.elements.website.value,
     zusage: form.elements.zusage.value,
     fahrdienst: form.elements.fahrdienst.value,
@@ -275,6 +275,7 @@
     try {
       const result = await send(collect());
       if (result && result.ok) showThanks(declined);
+      else if (result && result.fehler === 'wort') lock(ERRORS.wort);
       else showError(ERRORS[result && result.fehler] || ERRORS.technisch);
     } catch (problem) {
       showError(ERRORS.technisch);
@@ -282,6 +283,200 @@
       submitButton.disabled = false;
     }
   });
+
+  /* ---------- Freischalten mit dem Einladungswort ---------- */
+  /* Kontakte und Foto-Links stehen nicht in dieser Seite, sondern kommen erst mit dem richtigen Wort */
+  const STORE = 'einladungswort';
+  let secret = '';
+  let maxMB = 25;
+
+  const remember = (word) => {
+    try {
+      if (word) localStorage.setItem(STORE, word);
+      else localStorage.removeItem(STORE);
+    } catch (problem) { /* ohne Speicher gilt die Freischaltung bis zum Neuladen */ }
+  };
+
+  const remembered = () => {
+    try { return localStorage.getItem(STORE) || ''; } catch (problem) { return ''; }
+  };
+
+  const ask = async (payload) => {
+    const response = await fetch(RSVP_URL, { method: 'POST', body: JSON.stringify(payload) });
+    return response.json();
+  };
+
+  const locks = [...document.querySelectorAll('[data-lock]')].map((box, index) => {
+    const lockForm = document.createElement('form');
+    lockForm.className = 'lock';
+
+    const text = document.createElement('p');
+    text.className = 'lock__text';
+    text.textContent = box.dataset.lock;
+
+    const label = document.createElement('label');
+    label.className = 'field';
+    const caption = document.createElement('span');
+    caption.textContent = 'Einladungswort';
+    const input = document.createElement('input');
+    Object.assign(input, { type: 'text', required: true, autocomplete: 'off', spellcheck: false, id: 'wort-' + index });
+    input.setAttribute('autocapitalize', 'off');
+    label.append(caption, input);
+
+    const button = document.createElement('button');
+    button.type = 'submit';
+    button.className = 'btn btn--wide';
+    button.textContent = 'Freischalten';
+
+    const error = document.createElement('p');
+    error.className = 'rsvp__error';
+    error.setAttribute('role', 'alert');
+    error.hidden = true;
+
+    lockForm.append(text, label, button, error);
+    lockForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (await unlock(input.value.trim(), error, button)) input.value = '';
+    });
+    box.appendChild(lockForm);
+    return { input, button, error };
+  });
+
+  const contactLink = (href, icon, text) => {
+    const link = document.createElement('a');
+    link.className = 'btn btn--ghost contact';
+    link.href = href;
+    link.innerHTML = '<svg class="icon" aria-hidden="true"><use href="#' + icon + '"/></svg>';
+    const label = document.createElement('span');
+    label.textContent = text;
+    link.appendChild(label);
+    return link;
+  };
+
+  const setLink = (id, url) => {
+    const link = document.getElementById(id);
+    if (url) link.href = url;
+    else link.removeAttribute('href');
+    link.hidden = !url;
+  };
+
+  const show = (contacts, photos) => {
+    document.querySelectorAll('.contact').forEach((old) => old.remove());
+    document.querySelectorAll('[data-contact]').forEach((place) => {
+      const person = contacts[place.dataset.contact] || {};
+      if (person.tel) place.before(contactLink('tel:' + person.tel.replace(/\s/g, ''), 'i-phone', person.tel));
+      if (person.mail) place.before(contactLink('mailto:' + person.mail, 'i-letter', person.mail));
+    });
+    setLink('photographer-link', photos.fotografin);
+    setLink('album-link', photos.ordner);
+    document.getElementById('photographer-soon').hidden = Boolean(photos.fotografin);
+    maxMB = photos.maxMB || maxMB;
+    document.getElementById('upload-max').textContent = maxMB;
+    root.classList.add('is-unlocked');
+    updateCurrent();
+  };
+
+  async function unlock(word, error, button) {
+    error.hidden = true;
+    button.disabled = true;
+    button.textContent = 'Einen Moment …';
+    let ok = false;
+    try {
+      const result = await ask({ aktion: 'freischalten', wort: word });
+      if (result && result.ok && result.kontakte) {
+        secret = word;
+        remember(word);
+        show(result.kontakte, result.fotos || {});
+        ok = true;
+      } else {
+        if (result && result.fehler === 'wort') remember('');
+        error.textContent = result && result.fehler === 'wort' ? ERRORS.wort : ERRORS.technisch;
+        error.hidden = false;
+      }
+    } catch (problem) {
+      error.textContent = ERRORS.technisch;
+      error.hidden = false;
+    }
+    button.disabled = false;
+    button.textContent = 'Freischalten';
+    return ok;
+  }
+
+  function lock(message) {
+    secret = '';
+    remember('');
+    root.classList.remove('is-unlocked');
+    document.querySelectorAll('.contact').forEach((old) => old.remove());
+    setLink('photographer-link', '');
+    setLink('album-link', '');
+    locks.forEach(({ error }) => {
+      error.textContent = message;
+      error.hidden = false;
+    });
+  }
+
+  /* ---------- Fotos und Videos hochladen ---------- */
+  const fileInput = document.getElementById('upload-files');
+  const uploadButton = document.getElementById('upload-button');
+  const uploadStatus = document.getElementById('upload-status');
+
+  const readBase64 = (file) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result).split(',')[1] || '');
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(file);
+  });
+
+  const typeOf = (file) => {
+    if (file.type) return file.type;
+    if (/\.(heic|heif)$/i.test(file.name)) return 'image/heic';
+    return '';
+  };
+
+  uploadButton.addEventListener('click', () => fileInput.click());
+
+  fileInput.addEventListener('change', async () => {
+    const files = [...fileInput.files];
+    if (!files.length) return;
+    const from = document.getElementById('upload-from').value;
+    const tooBig = [];
+    const failed = [];
+    let done = 0;
+    uploadButton.disabled = true;
+
+    for (let i = 0; i < files.length; i += 1) {
+      const file = files[i];
+      uploadStatus.textContent = 'Lade ' + (i + 1) + ' von ' + files.length + ' hoch. Lasst die Seite bitte geöffnet.';
+      if (file.size > maxMB * 1024 * 1024) {
+        tooBig.push(file.name);
+        continue;
+      }
+      try {
+        const result = await ask({
+          aktion: 'hochladen',
+          wort: secret,
+          von: from,
+          datei: { name: file.name, art: typeOf(file), inhalt: await readBase64(file) }
+        });
+        if (result && result.ok) done += 1;
+        else if (result && result.fehler === 'wort') { lock(ERRORS.wort); break; }
+        else failed.push(file.name);
+      } catch (problem) {
+        failed.push(file.name);
+      }
+    }
+
+    const parts = [];
+    if (done) parts.push(done === 1 ? '1 Datei ist angekommen. Danke!' : done + ' Dateien sind angekommen. Danke!');
+    if (tooBig.length) parts.push('Zu groß: ' + tooBig.join(', ') + '.');
+    if (failed.length) parts.push('Nicht geklappt: ' + failed.join(', ') + '. Bitte versucht es noch einmal.');
+    uploadStatus.textContent = parts.join(' ');
+    uploadButton.disabled = false;
+    fileInput.value = '';
+  });
+
+  const known = remembered();
+  if (known && locks.length) unlock(known, locks[0].error, locks[0].button);
 
   renumber();
 })();

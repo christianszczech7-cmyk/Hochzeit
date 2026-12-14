@@ -406,7 +406,9 @@
         </h2>
         <div class="panel__body" id="anmeldung-inhalt"><div class="panel__inner"><div class="panel__content">
 
-          <form class="rsvp" id="rsvp-form">
+          <div data-lock="Zum Anmelden gebt bitte zuerst euer Einladungswort ein."></div>
+
+          <form class="rsvp" id="rsvp-form" data-unlocked>
             <p class="intro">Pro Einladung genügt eine Anmeldung.</p>
 
             <fieldset class="step">
@@ -481,19 +483,11 @@
               </label>
             </fieldset>
 
-            <fieldset class="step">
-              <legend><span class="step__no" aria-hidden="true"></span><span>Einladungswort</span></legend>
-              <p class="step__text">Das Wort steht auf eurer Einladungskarte.</p>
-              <label class="field">
-                <span class="visually-hidden">Einladungswort</span>
-                <input type="text" name="wort" autocomplete="off" autocapitalize="off" spellcheck="false" required>
-              </label>
-              <label class="visually-hidden" aria-hidden="true">Bitte leer lassen
-                <input type="text" name="website" tabindex="-1" autocomplete="off">
-              </label>
-            </fieldset>
+            <label class="visually-hidden" aria-hidden="true">Bitte leer lassen
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
 
-            <button type="submit" class="btn btn--wide"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Antwort senden</button>
+<button type="submit" class="btn btn--wide"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg>Antwort senden</button>
             <p class="rsvp__error" id="rsvp-error" role="alert" hidden></p>
 
             <div class="thanks" id="rsvp-thanks" hidden>
@@ -532,15 +526,17 @@
               <img class="team__photo" src="img/trauzeugin-louise.jpg" alt="Louise „Lulu“ trinkt abends am Wasser aus einem Glas" width="640" height="640" loading="lazy">
               <h3>Louise „Lulu“</h3>
               <p>Die Frau für alle Fälle</p>
-              <a class="btn btn--ghost contact" href="tel:+4915236428293"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+49 152 36428293</span></a>
+              <span data-contact="louise" hidden></span>
             </li>
             <li>
               <img class="team__photo" src="img/trauzeuge-philip.jpg" alt="Philip „Harley“ tanzt im Anzug mit erhobener Hand" width="640" height="640" loading="lazy">
               <h3>Philip „Harley“</h3>
               <p>Das Entertainment-Komplettpaket</p>
-              <a class="btn btn--ghost contact" href="tel:+4915140141022"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+49 151 40141022</span></a>
+              <span data-contact="philip" hidden></span>
             </li>
           </ul>
+
+          <div data-lock="Die Telefonnummern seht ihr mit eurem Einladungswort."></div>
 
           <button type="button" class="panel__close">Abschnitt schließen</button>
         </div></div></div>
@@ -604,18 +600,17 @@
             </div></details>
             <details class="sub"><summary><span>Wen kann ich bei Fragen ansprechen?</span><svg class="icon sub__chevron" aria-hidden="true"><use href="#i-chevron"/></svg></summary><div class="sub__body">
               <p>Uns erreicht ihr gern direkt:</p>
+              <div data-lock="Telefonnummern und E-Mail-Adressen seht ihr mit eurem Einladungswort."></div>
               <ul class="team">
                 <li>
                   <img class="team__photo" src="img/eva.jpg" alt="Eva lächelt vor einem Schlossgarten in Paris" width="640" height="640" loading="lazy">
                   <h3>Eva</h3>
-                  <a class="btn btn--ghost contact" href="tel:+491626909862"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+49 162 6909862</span></a>
-                  <a class="btn btn--ghost contact" href="mailto:evaw12@hotmail.de"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span>evaw12<wbr>@hotmail.de</span></a>
+                  <span data-contact="eva" hidden></span>
                 </li>
                 <li>
                   <img class="team__photo" src="img/christian.jpg" alt="Christian lacht vor einem Schlossgarten in Paris" width="640" height="640" loading="lazy">
                   <h3>Christian</h3>
-                  <a class="btn btn--ghost contact" href="tel:+491775280923"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg><span>+49 177 5280923</span></a>
-                  <a class="btn btn--ghost contact" href="mailto:christian.szczech@gmx.de"><svg class="icon" aria-hidden="true"><use href="#i-letter"/></svg><span>christian.<wbr>szczech<wbr>@gmx.de</span></a>
+                  <span data-contact="christian" hidden></span>
                 </li>
               </ul>
               <p>Für alles, wovon wir nichts wissen sollen, sind <a href="#trauzeugen">unsere Trauzeugin &amp; unser Trauzeuge</a> da.</p>
@@ -643,18 +638,31 @@
 
           <p class="intro">Nach der Hochzeit findet ihr hier die Links, über die wir Fotos und Videos teilen.</p>
 
+          <div data-lock="Die Fotos sind für unsere Gäste. Gebt dafür euer Einladungswort ein."></div>
+
           <ul class="share">
             <li>
               <span class="tips__icon"><svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg></span>
               <h3>Bilder unserer Fotografin</h3>
               <p>Sobald die Fotos bearbeitet sind, verlinken wir sie hier zum Anschauen und Herunterladen.</p>
-              <button type="button" class="btn" disabled>Link folgt</button>
+              <button type="button" class="btn" id="photographer-soon" disabled data-unlocked>Link folgt</button>
+              <a class="btn" id="photographer-link" target="_blank" rel="noopener noreferrer" data-unlocked hidden>Bilder ansehen</a>
             </li>
             <li>
               <span class="tips__icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span>
               <h3>Eure Fotos und Videos</h3>
-              <p>Ihr habt selbst fotografiert oder gefilmt? Bald könnt ihr eure Aufnahmen hier hochladen, statt viele einzeln per WhatsApp zu schicken. Wenn das für euch nicht klappt, ist WhatsApp auch in Ordnung.</p>
-              <button type="button" class="btn" disabled>Hochladen folgt</button>
+              <p>Ihr habt selbst fotografiert oder gefilmt? Ladet eure Aufnahmen hier hoch. Alle Gäste können sie ansehen und herunterladen.</p>
+              <div class="upload" data-unlocked>
+                <p class="upload__note">Damit für alle genug Platz bleibt, ladet hier bitte keine riesigen Dateien hoch (höchstens <span id="upload-max">25</span>&nbsp;MB je Datei). Lange Videos schickt ihr uns gern auf anderem Weg.</p>
+                <label class="field">
+                  <span>Dein Name <span class="opt">(optional)</span></span>
+                  <input type="text" id="upload-from" autocomplete="name" maxlength="40">
+                </label>
+                <input type="file" id="upload-files" class="visually-hidden" accept="image/*,video/*" multiple tabindex="-1">
+                <button type="button" class="btn btn--wide" id="upload-button"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg>Fotos hochladen</button>
+                <p class="upload__status" id="upload-status" role="status" aria-live="polite"></p>
+                <a class="btn btn--ghost btn--wide" id="album-link" target="_blank" rel="noopener noreferrer" hidden>Alle Fotos ansehen</a>
+              </div>
             </li>
           </ul>
 

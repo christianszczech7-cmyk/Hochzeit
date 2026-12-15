@@ -436,6 +436,19 @@
     reader.readAsDataURL(file);
   });
 
+  /* Datei direkt an die Upload-Adresse von Google schicken, mit Fortschritt */
+  const putFile = (url, file, type, onPercent) => new Promise((resolve) => {
+    const request = new XMLHttpRequest();
+    request.open('PUT', url);
+    request.upload.onprogress = (e) => {
+      if (e.lengthComputable) onPercent(Math.min(99, Math.round((e.loaded / e.total) * 100)));
+    };
+    request.onload = () => resolve(request.status >= 200 && request.status < 300);
+    request.onerror = () => resolve(false);
+    request.ontimeout = () => resolve(false);
+    request.send(new Blob([file], { type: type }));
+  });
+
   const typeOf = (file) => {
     if (file.type) return file.type;
     if (/\.(heic|heif)$/i.test(file.name)) return 'image/heic';
@@ -462,12 +475,38 @@
         continue;
       }
       try {
-        const result = await ask({
-          aktion: 'hochladen',
-          wort: secret,
-          von: from,
-          datei: { name: file.name, art: typeOf(file), inhalt: await readBase64(file) }
-        });
+        const label = (percent) => {
+          uploadStatus.textContent = 'Bitte warten: Datei ' + (i + 1) + ' von ' + files.length + ' wird hochgeladen' +
+            (percent === null ? '' : ' (' + percent + ' %)') + '. Lasst die Seite geöffnet.';
+        };
+        let result = null;
+        /* Zuerst direkt zu Google; klappt das nicht, der bisherige Weg über das Skript */
+        try {
+          const start = await ask({
+            aktion: 'upload-start',
+            wort: secret,
+            von: from,
+            name: file.name,
+            art: typeOf(file),
+            groesse: file.size,
+            seite: location.origin
+          });
+          if (start && start.fehler === 'wort') result = start;
+          else if (start && start.ok && start.adresse) {
+            label(0);
+            const sent = await putFile(start.adresse, file, typeOf(file), label);
+            if (sent) result = { ok: true };
+          }
+        } catch (problem) { result = null; }
+        if (!result) {
+          label(null);
+          result = await ask({
+            aktion: 'hochladen',
+            wort: secret,
+            von: from,
+            datei: { name: file.name, art: typeOf(file), inhalt: await readBase64(file) }
+          });
+        }
         if (result && result.ok) done += 1;
         else if (result && result.fehler === 'wort') { lock(ERRORS.wort); break; }
         else failed.push(file.name);
